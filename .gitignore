@@ -1,0 +1,32 @@
+# --- KiCad 10 ---
+*-backups/
+*.kicad_prl
+*.lck
+*.bak
+*.bck
+*.000
+*.tmp
+fp-info-cache
+_autosave-*
+
+# --- STM32CubeIDE / Eclipse ---
+Debug/
+Release/
+.metadata/
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.launch
+
+# --- OS & Editors ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
