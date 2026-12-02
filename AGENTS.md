@@ -16,8 +16,10 @@
 - **Outputs:**
   - `PA5`: Green Status LED — Output, Push-Pull, Idle Low.
   - `PA6`: Red Status LED — Output, Push-Pull, Idle Low.
-  - `PA7`: Relay MOSFET Gate — Output, Push-Pull, **Idle Low** (keeps solenoid safely locked on reset/power-up).
-- **Cross-Checking:** Whenever modifying firmware pin configs or `.ioc` files, cross-check against the KiCad 10 `.kicad_sch` file and flag any pin or polarity mismatch immediately.
+  - `PA7`: Relay Control — Output, Push-Pull.
+    - **Phase 1 (KiCad 10 Schematic):** Discrete `IRLML2502` MOSFET gate (`Idle Low` keeps the Omron G5Q-1 coil OFF and solenoid locked on reset/power-up).
+    - **Phase 2 (HW2 Breadboard):** Drives the `IN` pin of the **1-channel 5V relay PCB module (`JQC3F-05VDC-C`)** (external `1N4007` flyback diode still required across the 12V solenoid). **Verify whether the module trigger is Active-HIGH or Active-LOW on the bench before driving `PA7`**, and configure `PA7`'s idle/reset level and unlock logic accordingly so the solenoid stays safely locked on power-up/reset.
+- **Cross-Checking:** Whenever modifying firmware pin configs or `.ioc` files, cross-check against the KiCad 10 `.kicad_sch` file (for Phase 1 pins) and the Phase 2 `JQC3F-05VDC-C` relay module trigger polarity, and flag any pin or polarity mismatch immediately.
 
 ## Functional State Machine (Phase 2 Firmware Spec)
 1. **Init:** Green LED OFF, Red LED OFF, Relay OFF (locked), clear 4-digit buffer → `Idle`.
