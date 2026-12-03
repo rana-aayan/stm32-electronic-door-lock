@@ -30,3 +30,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 *.log
+
+# --- Local Agent Instructions ---
+AGENTS.md

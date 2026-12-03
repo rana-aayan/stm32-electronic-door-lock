@@ -127,7 +127,6 @@ stm32-electronic-door-lock/
 │   │   └── Schematic.png
 │   └── hardware-design-report.pdf
 ├── .gitignore
-├── AGENTS.md
 ├── LICENSE
 └── README.md
 ```
