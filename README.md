@@ -118,8 +118,8 @@ Compared to the Phase 1 schematic above, the breadboard build substitutes the di
 stm32-electronic-door-lock/
 ├── hardware/
 │   └── kicad/
-│       ├── homework1.kicad_pro
-│       └── homework1.kicad_sch
+│       ├── stm32-electronic-door-lock.kicad_pro
+│       └── stm32-electronic-door-lock.kicad_sch
 ├── firmware/           # STM32CubeIDE project (Phase 2)
 ├── docs/
 │   ├── images/

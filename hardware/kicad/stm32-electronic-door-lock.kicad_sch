@@ -4455,7 +4455,7 @@
 			(uuid "2bacaf14-913e-497a-8f3e-391b05f11fd5")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "SW9")
 					(unit 1)
@@ -4548,7 +4548,7 @@
 			(uuid "425931f4-96f1-47c1-90ad-347df2ed61dd")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "D2")
 					(unit 1)
@@ -4630,7 +4630,7 @@
 			(uuid "4474d002-87d1-40a5-a848-ab5b404d8698")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "R3")
 					(unit 1)
@@ -4710,7 +4710,7 @@
 			(uuid "bbde6559-588d-4008-bb55-e80b543cf68b")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "SW6")
 					(unit 1)
@@ -4788,7 +4788,7 @@
 			(uuid "a641763a-becb-469b-bc87-699d09572a0c")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "#PWR02")
 					(unit 1)
@@ -4868,7 +4868,7 @@
 			(uuid "9ffe9f44-d2dd-4182-a6a5-4777195e4fc1")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "SW1")
 					(unit 1)
@@ -4948,7 +4948,7 @@
 			(uuid "7265d65b-2791-4177-9f5b-e8b227a74ce7")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "R4")
 					(unit 1)
@@ -5028,7 +5028,7 @@
 			(uuid "5e553917-f9ae-4fe8-b364-25b573357a46")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "SW8")
 					(unit 1)
@@ -5106,7 +5106,7 @@
 			(uuid "d519478d-caab-4493-978a-3aa3e8585615")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "#PWR03")
 					(unit 1)
@@ -5186,7 +5186,7 @@
 			(uuid "1b2f62cb-20f0-4434-a880-00e2faf8b1f0")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "SW7")
 					(unit 1)
@@ -5268,7 +5268,7 @@
 			(uuid "6b41cfa0-6973-41f0-9cd7-104e096a16b3")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "L1")
 					(unit 1)
@@ -5361,7 +5361,7 @@
 			(uuid "86d35395-8bbc-4149-8506-aad116db8a3f")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "D1")
 					(unit 1)
@@ -5465,7 +5465,7 @@
 			(uuid "f78ae76d-e636-4feb-a196-edd7b07a4784")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "D3")
 					(unit 1)
@@ -5543,7 +5543,7 @@
 			(uuid "6a9a33ce-0cc1-40a5-9e52-b7f2d5d6e56b")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "#PWR06")
 					(unit 1)
@@ -5622,7 +5622,7 @@
 			(uuid "f4a821e7-b7a1-4fd6-9bcc-d0bfb66b69f6")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "SW10")
 					(unit 1)
@@ -5702,7 +5702,7 @@
 			(uuid "b69058a6-60f3-4def-965d-4bafc8f11ed7")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "SW2")
 					(unit 1)
@@ -5806,7 +5806,7 @@
 			(uuid "8038f54e-45c0-4ff6-8a7c-4b274ca156ba")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "D4")
 					(unit 1)
@@ -5884,7 +5884,7 @@
 			(uuid "16bf4c54-2082-496f-b304-deeac4db1ff3")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "#PWR05")
 					(unit 1)
@@ -5962,7 +5962,7 @@
 			(uuid "1e988c27-39fd-4af0-9cd7-336875902dc7")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "#PWR01")
 					(unit 1)
@@ -6044,7 +6044,7 @@
 			(uuid "e10ca571-5905-4e28-9bda-efbb459a3858")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "R1")
 					(unit 1)
@@ -6124,7 +6124,7 @@
 			(uuid "caab9014-d005-4777-af72-d828100ae118")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "SW3")
 					(unit 1)
@@ -6206,7 +6206,7 @@
 			(uuid "5bfa9960-ae68-406c-920e-93922bea631e")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "Q1")
 					(unit 1)
@@ -6286,7 +6286,7 @@
 			(uuid "4dc98069-f01c-40f9-8a0a-558f58b44e6b")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "SW4")
 					(unit 1)
@@ -6507,7 +6507,7 @@
 			(uuid "401ec5da-313f-4395-89bf-16d041a1eac2")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "U1")
 					(unit 1)
@@ -6587,7 +6587,7 @@
 			(uuid "66fbc317-f53d-449d-9ce9-48d9f4515d1a")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "SW5")
 					(unit 1)
@@ -6680,7 +6680,7 @@
 			(uuid "0b88665b-6c6c-475d-9c72-f200d8ea3702")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "K1")
 					(unit 1)
@@ -6758,7 +6758,7 @@
 			(uuid "8ec2f3a6-9655-4fa4-a672-b4a1cbf5b9c7")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "#PWR04")
 					(unit 1)
@@ -6840,7 +6840,7 @@
 			(uuid "797d7ed9-7371-4599-812c-4a493069643b")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "R2")
 					(unit 1)
@@ -6919,7 +6919,7 @@
 			(uuid "9e560e87-228c-4319-ab4e-5bb73556cdfc")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "SW12")
 					(unit 1)
@@ -6998,7 +6998,7 @@
 			(uuid "5a86f37e-4fc0-43f1-9061-2bdbba30ef77")
 		)
 		(instances
-			(project "homework1"
+			(project "stm32-electronic-door-lock"
 				(path "/9db33a6d-212a-45a8-b004-d98475679902"
 					(reference "SW11")
 					(unit 1)
