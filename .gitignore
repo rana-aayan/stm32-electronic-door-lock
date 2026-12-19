@@ -1,15 +1,4 @@
-# --- KiCad 10 ---
-*-backups/
-*.kicad_prl
-*.lck
-*.bak
-*.bck
-*.000
-*.tmp
-fp-info-cache
-_autosave-*
-
-# --- STM32CubeIDE / Eclipse ---
+# --- STM32CubeIDE / Eclipse Build Outputs ---
 Debug/
 Release/
 .metadata/
@@ -24,7 +13,22 @@ Release/
 *.list
 *.launch
 
-# --- OS & Editors ---
+# --- Host Test Binaries ---
+*.exe
+test_harness
+
+# --- KiCad Backup & Lock Files ---
+*-backups/
+*.kicad_prl
+*.lck
+*.bak
+*.bck
+*.000
+*.tmp
+fp-info-cache
+_autosave-*
+
+# --- OS & Editor Clutter ---
 .DS_Store
 Thumbs.db
 desktop.ini
