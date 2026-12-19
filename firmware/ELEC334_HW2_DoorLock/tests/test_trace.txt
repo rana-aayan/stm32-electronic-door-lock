@@ -1,0 +1,205 @@
+ELEC 334 HW2 - Path B Deterministic Firmware Test Harness
+Target logic: Src/door_lock.c | Passcode: 0548 | Debounce: 20 ms
+
+=== T1: Power-up / Reset ===
+  [t=000000 ms] raw=- | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0  <after door_lock_init()>
+=> T1: PASS (IDLE, Green=0, Red=0, Relay=0, buf=0)
+
+=== T2: Correct 4-Digit Code (0548 + #) ===
+  [t=000005 ms] raw=0 | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000025 ms] raw=0 | ev=0 | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000030 ms] raw=- | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000055 ms] raw=5 | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000075 ms] raw=5 | ev=5 | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000080 ms] raw=- | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000105 ms] raw=4 | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000125 ms] raw=4 | ev=4 | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000130 ms] raw=- | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000155 ms] raw=8 | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000175 ms] raw=8 | ev=8 | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000180 ms] raw=- | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000205 ms] raw=# | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000225 ms] raw=# | ev=# | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000230 ms] raw=- | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=005224 ms] raw=- | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1  <t_unlock + 4999 ms (last active ms)>
+  [t=005225 ms] raw=- | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0  <t_unlock + 5000 ms (expiry)>
+=> T2: PASS (Green=1 & Relay=1 for exact 5000 ms, then OFF & cleared)
+
+=== T3: Wrong 4-Digit Code (1234 + #) ===
+  [t=000005 ms] raw=1 | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000025 ms] raw=1 | ev=1 | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000030 ms] raw=- | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000055 ms] raw=2 | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000075 ms] raw=2 | ev=2 | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000080 ms] raw=- | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000105 ms] raw=3 | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000125 ms] raw=3 | ev=3 | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000130 ms] raw=- | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000155 ms] raw=4 | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000175 ms] raw=4 | ev=4 | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000180 ms] raw=- | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000205 ms] raw=# | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000225 ms] raw=# | ev=# | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=000230 ms] raw=- | ev=- | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=002224 ms] raw=- | ev=- | state=ERROR    | buf=4 | G=0 R=1 RELAY=0  <t_err + 1999 ms (last active ms)>
+  [t=002225 ms] raw=- | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0  <t_err + 2000 ms (expiry)>
+=> T3: PASS (Red=1 for exact 2000 ms, Relay=0 throughout)
+
+=== T4: Incomplete Code (05 + #) ===
+  [t=000005 ms] raw=0 | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000025 ms] raw=0 | ev=0 | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000030 ms] raw=- | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000055 ms] raw=5 | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000075 ms] raw=5 | ev=5 | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000080 ms] raw=- | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000105 ms] raw=# | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000125 ms] raw=# | ev=# | state=ERROR    | buf=2 | G=0 R=1 RELAY=0
+  [t=000130 ms] raw=- | ev=- | state=ERROR    | buf=2 | G=0 R=1 RELAY=0
+  [t=002124 ms] raw=- | ev=- | state=ERROR    | buf=2 | G=0 R=1 RELAY=0  <t_err + 1999 ms (last active ms)>
+  [t=002125 ms] raw=- | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0  <t_err + 2000 ms (expiry)>
+=> T4: PASS (2-digit submission rejected with 2000 ms Red LED, Relay=0)
+
+=== T5: Excess Digits (054899 + #) ===
+  [t=000005 ms] raw=0 | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000025 ms] raw=0 | ev=0 | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000030 ms] raw=- | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000055 ms] raw=5 | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000075 ms] raw=5 | ev=5 | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000080 ms] raw=- | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000105 ms] raw=4 | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000125 ms] raw=4 | ev=4 | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000130 ms] raw=- | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000155 ms] raw=8 | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000175 ms] raw=8 | ev=8 | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000180 ms] raw=- | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000205 ms] raw=9 | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000225 ms] raw=9 | ev=9 | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000230 ms] raw=- | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000255 ms] raw=9 | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000275 ms] raw=9 | ev=9 | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000280 ms] raw=- | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000305 ms] raw=# | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000325 ms] raw=# | ev=# | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000330 ms] raw=- | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=005325 ms] raw=- | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+=> T5: PASS (5th/6th digits ignored; first 4 (0548) unlocked)
+
+=== T6: Clear Key (*) Recovery (991 * 0548 #) ===
+  [t=000005 ms] raw=9 | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000025 ms] raw=9 | ev=9 | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000030 ms] raw=- | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000055 ms] raw=9 | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000075 ms] raw=9 | ev=9 | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000080 ms] raw=- | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000105 ms] raw=1 | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000125 ms] raw=1 | ev=1 | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000130 ms] raw=- | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000155 ms] raw=* | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000175 ms] raw=* | ev=* | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000180 ms] raw=- | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000205 ms] raw=0 | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000225 ms] raw=0 | ev=0 | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000230 ms] raw=- | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000255 ms] raw=5 | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000275 ms] raw=5 | ev=5 | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000280 ms] raw=- | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000305 ms] raw=4 | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000325 ms] raw=4 | ev=4 | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000330 ms] raw=- | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000355 ms] raw=8 | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000375 ms] raw=8 | ev=8 | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000380 ms] raw=- | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000405 ms] raw=# | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000425 ms] raw=# | ev=# | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000430 ms] raw=- | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=005425 ms] raw=- | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+=> T6: PASS ('*' cleared buffer; subsequent 0548 + # unlocked)
+
+=== T7: Contact Bounce (<20 ms) and 120 ms Key Hold ===
+  [t=000005 ms] raw=0 | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000010 ms] raw=- | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000035 ms] raw=0 | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000050 ms] raw=- | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000075 ms] raw=0 | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000094 ms] raw=- | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000119 ms] raw=0 | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000139 ms] raw=0 | ev=0 | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000239 ms] raw=- | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000249 ms] raw=0 | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000289 ms] raw=- | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000314 ms] raw=5 | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000334 ms] raw=5 | ev=5 | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000339 ms] raw=- | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000364 ms] raw=4 | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000384 ms] raw=4 | ev=4 | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000389 ms] raw=- | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000414 ms] raw=8 | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000434 ms] raw=8 | ev=8 | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000439 ms] raw=- | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000464 ms] raw=# | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000484 ms] raw=# | ev=# | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000489 ms] raw=- | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+=> T7: PASS (5/15/19 ms bounces rejected; 120 ms hold yielded 1 digit)
+
+=== T8: Ignore Keys During Unlock (5000 ms) and Error (2000 ms) ===
+  [t=000005 ms] raw=0 | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=000025 ms] raw=0 | ev=0 | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000030 ms] raw=- | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000055 ms] raw=5 | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=000075 ms] raw=5 | ev=5 | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000080 ms] raw=- | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000105 ms] raw=4 | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=000125 ms] raw=4 | ev=4 | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000130 ms] raw=- | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000155 ms] raw=8 | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=000175 ms] raw=8 | ev=8 | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000180 ms] raw=- | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000205 ms] raw=# | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=000225 ms] raw=# | ev=# | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000230 ms] raw=- | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000255 ms] raw=9 | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000275 ms] raw=9 | ev=9 | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000280 ms] raw=- | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000305 ms] raw=* | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000325 ms] raw=* | ev=* | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000330 ms] raw=- | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000355 ms] raw=# | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000375 ms] raw=# | ev=# | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000380 ms] raw=- | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000405 ms] raw=0 | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000425 ms] raw=0 | ev=0 | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=000430 ms] raw=- | ev=- | state=UNLOCKED | buf=4 | G=1 R=0 RELAY=1
+  [t=005225 ms] raw=- | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0  <unlock window expired>
+  [t=005251 ms] raw=1 | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0
+  [t=005271 ms] raw=1 | ev=1 | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=005276 ms] raw=- | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=005301 ms] raw=1 | ev=- | state=IDLE     | buf=1 | G=0 R=0 RELAY=0
+  [t=005321 ms] raw=1 | ev=1 | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=005326 ms] raw=- | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=005351 ms] raw=1 | ev=- | state=IDLE     | buf=2 | G=0 R=0 RELAY=0
+  [t=005371 ms] raw=1 | ev=1 | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=005376 ms] raw=- | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=005401 ms] raw=1 | ev=- | state=IDLE     | buf=3 | G=0 R=0 RELAY=0
+  [t=005421 ms] raw=1 | ev=1 | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=005426 ms] raw=- | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=005451 ms] raw=# | ev=- | state=IDLE     | buf=4 | G=0 R=0 RELAY=0
+  [t=005471 ms] raw=# | ev=# | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=005476 ms] raw=- | ev=- | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=005501 ms] raw=0 | ev=- | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=005521 ms] raw=0 | ev=0 | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=005526 ms] raw=- | ev=- | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=005551 ms] raw=5 | ev=- | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=005571 ms] raw=5 | ev=5 | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=005576 ms] raw=- | ev=- | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=005601 ms] raw=* | ev=- | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=005621 ms] raw=* | ev=* | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=005626 ms] raw=- | ev=- | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=005651 ms] raw=# | ev=- | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=005671 ms] raw=# | ev=# | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=005676 ms] raw=- | ev=- | state=ERROR    | buf=4 | G=0 R=1 RELAY=0
+  [t=007471 ms] raw=- | ev=- | state=IDLE     | buf=0 | G=0 R=0 RELAY=0  <error window expired>
+=> T8: PASS (Keys ignored in both unlock (5000 ms) and error (2000 ms) states)
+
+============================================================
+SUMMARY: 8 PASSED, 0 FAILED (TOTAL 8)
+============================================================
